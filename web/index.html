@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Naija Gift Genie — offline, culture-aware gift recommendations for Nigeria (Southwest / Yoruba focus).">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Naija Gift Genie">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Naija Gift Genie</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; background: #f6f7ff; }
+    #splash {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 100%);
+      color: #fff; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      z-index: 10;
+    }
+    #splash .box { text-align: center; }
+    #splash .spinner {
+      width: 28px; height: 28px; margin: 0 auto 12px; border-radius: 999px;
+      border: 3px solid rgba(255,255,255,.5); border-top-color: #fff;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <div class="box">
+      <div class="spinner"></div>
+      <div>Loading Naija Gift Genie 🎁</div>
+    </div>
+  </div>
+  <script>
+    // Remove the HTML loading splash once Flutter paints its first frame,
+    // so it doesn't stay stuck on top of the running app.
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (s) s.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async
+    onerror="document.querySelector('#splash .box').innerHTML =
+      '⚠️ Could not load the app.<br>Run it with <code>flutter run -d chrome</code><br>or serve the <code>build/web</code> folder — opening index.html directly won\'t work.'">
+  </script>
+</body>
+</html>
